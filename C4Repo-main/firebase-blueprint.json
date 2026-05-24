@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["coach", "client"] },
+        "requestedRole": { "type": "string", "enum": ["coach", "client"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Metric": {
+      "title": "Metric",
+      "description": "User body metric (e.g., body weight)",
+      "type": "object",
+      "properties": {
+        "value": { "type": "number" },
+        "type": { "type": "string", "enum": ["weight"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["value", "type", "timestamp"]
+    },
+    "Performance": {
+      "title": "Performance",
+      "description": "Exercise performance record",
+      "type": "object",
+      "properties": {
+        "exerciseId": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["exerciseId", "exerciseName", "value", "unit", "timestamp"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "A group coaching session",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coachId": { "type": "string" },
+        "attendeeCount": { "type": "integer" },
+        "program": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "type": "string", "enum": ["Warmup", "Strength", "Conditioning", "Cooldown"] },
+              "details": { "type": "string" }
+            },
+            "required": ["name", "type"]
+          }
+        }
+      },
+      "required": ["date", "time", "capacity", "title"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A booking for a session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "userName": { "type": "string" },
+        "sessionTitle": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "userName"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Update from the coach",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "coachId": { "type": "string" }
+      },
+      "required": ["title", "body", "date"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System notification for coach",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string", "enum": ["cancellation"] },
+        "message": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "sessionTitle": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "users/{userId}/metrics/{metricId}": {
+      "schema": "Metric",
+      "description": "User body metrics"
+    },
+    "users/{userId}/performance/{performanceId}": {
+      "schema": "Performance",
+      "description": "Exercise performance records"
+    },
+    "sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Available coaching sessions"
+    },
+    "sessions/{sessionId}/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Individual bookings for each session"
+    },
+    "announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Coach posts"
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "System notifications"
+    }
+  }
+}

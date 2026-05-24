@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-primary: #C62828;
+  --color-gold: #F5D7A1;
+  --color-coach-black: #000000;
+  --color-coach-gray: #1A1A1A;
+}
+
+@layer base {
+  body {
+    @apply bg-coach-black text-gold antialiased font-sans overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply uppercase tracking-tighter;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-[9px] md:text-[11px] uppercase tracking-[0.2em] md:tracking-[0.25em] text-gold/50 mb-3 md:mb-4 font-black;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white px-5 py-3 md:px-6 md:py-3.5 rounded-none font-black text-[10px] md:text-xs uppercase tracking-widest hover:bg-red-700 active:scale-95 transition-all duration-200 border border-primary text-center;
+  }
+
+  .btn-secondary {
+    @apply border border-gold/20 text-gold px-5 py-3 md:px-6 md:py-3.5 rounded-none font-black text-[10px] md:text-xs uppercase tracking-widest hover:bg-gold hover:text-black active:scale-95 transition-all duration-200 text-center;
+  }
+
+  .card-bold {
+    @apply bg-coach-gray border border-gold/10 p-5 md:p-8 rounded-none;
+  }
+
+  .logo-text {
+    @apply text-3xl md:text-5xl font-black tracking-[-0.03em] md:tracking-[-0.05em] uppercase leading-none;
+  }
+
+  .stat-value {
+    @apply text-3xl md:text-5xl font-black text-white leading-none;
+  }
+
+  .coach-tag {
+    @apply bg-primary/10 text-primary text-[10px] font-black px-2 py-1 border border-primary uppercase;
+  }
+}
+
+.gold-text {
+  @apply text-gold;
+}
